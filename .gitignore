@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+gcloud/
+
+# Data. Never commit results or exports.
+*.csv
+*.tsv
+*.parquet
+*.ndjson
+exports/
+results/
+
+# Local databases
+*.db
+*.sqlite
+data/db/
+
+# Python / Node
+.venv/
+venv/
+__pycache__/
+node_modules/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
