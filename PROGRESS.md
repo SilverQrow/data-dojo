@@ -1,7 +1,7 @@
 # Progress
 
 **Current belt:** White
-**Total XP:** 0
+**Total XP:** 80
 
 ## XP rules
 
@@ -14,6 +14,12 @@
 
 | # | Quest | Date | XP | Hint level used | One-line takeaway |
 |---|---|---|---|---|---|
+| 0.1 | First SELECT | 2026-12-19 | 80 | 1 | LIMIT doesn't cut bytes scanned; one row = babies per name, gender, state, year |
+| 0.2 | WHERE and ORDER BY | | | | |
+| 0.3 | COUNT, SUM, GROUP BY | | | | |
+| 0.4 | JOINs with fake tables | | | | |
+| 0.5 | Same ticket, two shapes | | | | |
+| **Boss 0** | Five questions, blank file | | | | |
 | 01 | Discover | | | | |
 | 02 | Schemas, NULLs, default filters | | | | |
 | 03 | Tasks vs tickets | | | | |
@@ -40,4 +46,5 @@
 
 (Add one line every time a query fails or surprises you.)
 
--
+- `bigquery.jobs.create` permission error: queries must run in a project I have access to (check the project picker and account). Fix: (fill in what worked)
+- A missing comma (`SELECT name number`) doesn't error. It silently aliases `name` as `number`. Always use `AS`.
