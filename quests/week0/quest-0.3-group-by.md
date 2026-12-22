@@ -65,4 +65,4 @@ Using what you just learned about `COUNT(*)` vs `COUNT(DISTINCT ...)`, how would
 - [ ] Queries saved in `bigquery/queries/0.3-group-by.sql`
 - [ ] Journal entry (`journal/0.3.md`)
 - [ ] Reviewed with Claude, `PROGRESS.md` updated
-- [ ] Committed: `quest-0.3: group by`
+- [ ] Committed: `quest-0.3: group by'

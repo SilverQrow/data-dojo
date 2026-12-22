@@ -1,7 +1,7 @@
 # Progress
 
 **Current belt:** White
-**Total XP:** 80
+**Total XP:** 140
 
 ## XP rules
 
@@ -15,7 +15,7 @@
 | # | Quest | Date | XP | Hint level used | One-line takeaway |
 |---|---|---|---|---|---|
 | 0.1 | First SELECT | 2026-12-19 | 80 | 1 | LIMIT doesn't cut bytes scanned; one row = babies per name, gender, state, year |
-| 0.2 | WHERE and ORDER BY | | | | |
+| 0.2 | WHERE and ORDER BY | 2026-12-22 | 60 | 2 | AND is evaluated before OR, so use parentheses; quotes mean text, no quotes means a column |
 | 0.3 | COUNT, SUM, GROUP BY | | | | |
 | 0.4 | JOINs with fake tables | | | | |
 | 0.5 | Same ticket, two shapes | | | | |
@@ -48,3 +48,6 @@
 
 - `bigquery.jobs.create` permission error: queries must run in a project I have access to (check the project picker and account). Fix: (fill in what worked)
 - A missing comma (`SELECT name number`) doesn't error. It silently aliases `name` as `number`. Always use `AS`.
+- `AND` binds tighter than `OR`. `A OR B AND C` means `A OR (B AND C)`. Always put parentheses around an `OR` group: `(A OR B) AND C`.
+- No quotes means BigQuery looks for a column of that name ("Unrecognized name"). Text needs single quotes.
+- `LIMIT` only caps the rows shown. It doesn't tell me how many rows match.
