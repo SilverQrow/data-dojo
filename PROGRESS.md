@@ -1,7 +1,7 @@
 # Progress
 
 **Current belt:** White
-**Total XP:** 140
+**Total XP:** 200
 
 ## XP rules
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | 0.1 | First SELECT | 2026-12-19 | 80 | 1 | LIMIT doesn't cut bytes scanned; one row = babies per name, gender, state, year |
 | 0.2 | WHERE and ORDER BY | 2026-12-22 | 60 | 2 | AND is evaluated before OR, so use parentheses; quotes mean text, no quotes means a column |
-| 0.3 | COUNT, SUM, GROUP BY | | | | |
+| 0.3 | COUNT, SUM, GROUP BY | 2026-12-24 | 60 | 2 | COUNT(*) counts rows, SUM(number) counts babies; know the grain before counting; WHERE adds a column to read, it doesn't cut bytes |
 | 0.4 | JOINs with fake tables | | | | |
 | 0.5 | Same ticket, two shapes | | | | |
 | **Boss 0** | Five questions, blank file | | | | |
@@ -51,3 +51,7 @@
 - `AND` binds tighter than `OR`. `A OR B AND C` means `A OR (B AND C)`. Always put parentheses around an `OR` group: `(A OR B) AND C`.
 - No quotes means BigQuery looks for a column of that name ("Unrecognized name"). Text needs single quotes.
 - `LIMIT` only caps the rows shown. It doesn't tell me how many rows match.
+- `COUNT(*)` counts rows, not the thing inside them (babies, tasks). Know the grain first.
+- `WHERE` doesn't make BigQuery read less. It adds the filter column to the bytes read.
+- If I change a column in `SELECT` and `GROUP BY`, change `ORDER BY` too, or it errors.
+- Column names must be exact (`ticket_number`, not `ticket`).
