@@ -27,3 +27,9 @@ What went wrong, and what's the one-line rule so I never repeat it?
 ## 6. Next time
 
 What will I do differently?
+
+
+LIMIT doesn't reduce bytes scanned
+SELECT * was about 2x, not 2.5x. Your own explanation for why: because bigquery charges more for additional rows than columns
+The grain sentence in your own words: the number of babies given a specific name in a specific year in a specific state
+Silent errors (a missing comma) are worse than loud ones
