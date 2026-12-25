@@ -43,10 +43,10 @@ Notice:
 
 Answer these by reading, with no tools:
 
-1. How many tasks does this ticket have?
-2. What is the name of the participant on the second task?
-3. What's the full path (using dots) to the first task's element template name?
-4. What's the status of the whole ticket, and what's the status of each task? Are they the same?
+1. How many tasks does this ticket have? 2
+2. What is the name of the participant on the second task? Electrical Team
+3. What's the full path (using dots) to the first task's element template name? 'tasks[0].element.template_name'
+4. What's the status of the whole ticket, and what's the status of each task? Are they the same? they are not the same, the ticket is in progress despite the first task being complete because the second task is in progress.
 
 ---
 
@@ -58,11 +58,11 @@ BigQuery wants **flat tables**: one row per task, with no nesting. Write out (in
 
 Then answer:
 
-- **a)** How many rows did one ticket become?
-- **b)** Which values got **repeated** across rows?
-- **c)** What does the repetition cost you? What does it make easier?
-- **d)** In MongoDB, one read returns the whole ticket with all its tasks. What would you have to do in a flat-table world to get the same thing? (Think back to Quest 0.4.)
-- **e)** In your own words: why might an app want documents, while an analyst wants flat rows?
+- **a)** How many rows did one ticket become? 2 rows.
+- **b)** Which values got **repeated** across rows? ticket_number, ticket_status, and organization_name.
+- **c)** What does the repetition cost you? What does it make easier? it means that if something changed then you would need to change every single row, in the document each row already has all of the ticket information so you can easly index and access it.
+- **d)** In MongoDB, one read returns the whole ticket with all its tasks. What would you have to do in a flat-table world to get the same thing? (Think back to Quest 0.4.) you would need to use JOIN and the ticket_number column would be what you use to JOIN them. 
+- **e)** In your own words: why might an app want documents, while an analyst wants flat rows? someone using an app wants to be able to access all of the ticket information right away in an easily viewable format without needing to compare that ticket historically to others while an analyst or manager wants to get a birds eye view of the data and draw big comparisons to optimize the company so they would like an SQL data structure better while the Technician wanting fast and easy access wants a NoSQL database.
 
 ---
 
@@ -74,6 +74,15 @@ Build your two rows as a fake table, like in Quest 0.4 (`WITH ... UNION ALL`). T
 - the number of **tickets** (`COUNT(DISTINCT ticket_number)`)
 
 You should get 2 and 1.
+
+WITH tasks AS (
+  SELECT 'PM-00042' AS ticket_number, 'Chiller 1' AS element_name, 'COMPLETED' AS task_status UNION ALL
+  SELECT 'PM-00042', 'UPS A', 'IN_PROGRESS'
+)
+
+SELECT COUNT(*), COUNT(DISTINCT tasks.ticket_number)
+FROM tasks
+
 
 ---
 
